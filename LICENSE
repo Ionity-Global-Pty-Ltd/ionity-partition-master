@@ -1,0 +1,52 @@
+<!--
+========================================================================================
+IONITY GLOBAL (PTY) LTD - PARTITION MASTER - LICENSE
+Author: Johan Wilhelm van Antwerp | Ionity Global (Pty) Ltd | AEDI
+Document: LIC-PM-2026-001 | Governance: Policy 986 AED (v7.3.1) | (c) 2018-2026 - All Rights Reserved - TM2
+========================================================================================
+-->
+
+# Ionity Partition Master — Licence
+
+**Copyright (c) 2018-2026 Antwerp Designs | Ionity Global (Pty) Ltd — All Rights Reserved — TM2**
+
+Governed by **Policy 986 AED (v7.3.1)** — https://index.ionity.co.za/policy-986
+
+## 1. Open release
+
+The **source code** (`PartitionMaster.ps1`, `scripts/generate_icons.py`),
+the **icon pack** (`icons/`) and the **wordmark** (`assets/`) in this repository are
+released under:
+
+**Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International**
+(CC BY-NC-SA 4.0) — https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+You are free to use, copy, modify and redistribute this work for **non-commercial**
+purposes, provided you:
+
+- give appropriate credit to **Johan Wilhelm van Antwerp / Ionity Global (Pty) Ltd**,
+- link to Policy 986 AED and this licence, and
+- distribute derivative works under the same terms.
+
+## 2. Marks and identity
+
+The names **Ionity**, **IONITY**, **Partition Master**, **AEDI**, **Antwerp Designs**
+and their logos, wordmarks, iconography and product identity are trademarks (**TM2**)
+of Ionity Global (Pty) Ltd and are **not** licensed for third-party use. Do not
+re-colour, re-type, stretch, rotate, add effects to, or combine the marks outside the
+supplied variants.
+
+## 3. Commercial use
+
+Commercial, enterprise or client (NDA) use requires a written licence under
+**License AED 900 / AED 990 HARDLOCKED** — contact `info@ionity.today`.
+
+## 4. Software disclaimer
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED.
+PARTITION MASTER PERFORMS DESTRUCTIVE DISK OPERATIONS; YOU ARE SOLELY RESPONSIBLE FOR
+BACKUPS AND FOR WHICH DISK YOU SELECT. THE AUTHORS ACCEPT NO LIABILITY FOR DATA LOSS.
+
+---
+
+*Building Tomorrow, Today. · ionity.today · ionity.co.za · index.ionity.co.za*

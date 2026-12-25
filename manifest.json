@@ -1,0 +1,79 @@
+{
+  "$schema": "https://design-tokens.org/schema.json",
+  "name": "Ionity Partition Master",
+  "product": "Partition Master",
+  "version": "1.0.0",
+  "organisation": "Ionity Global (Pty) Ltd",
+  "author": "Johan Wilhelm van Antwerp",
+  "governance": "Policy 986 AED v7.3.1",
+  "licence": "CC BY-NC-SA 4.0 | AED 900 / AED 990 HARDLOCKED (commercial)",
+  "rights": "(c) 2018-2026 Antwerp Designs | Ionity Global (Pty) Ltd - All Rights Reserved - TM2",
+  "web": ["https://www.ionity.today", "https://www.ionity.co.za"],
+  "brandSystem": "https://index.ionity.co.za",
+  "tokens": {
+    "version": "1.1.0",
+    "source": "https://ionity-global-pty-ltd.github.io/ionity-assets/business-pack/08-brand-system/ionity-tokens.json",
+    "color": {
+      "brand": {
+        "purple": "#5746E3",
+        "teal": "#00D4B8",
+        "cyan": "#00D2FF",
+        "skyblue": "#00BFFF",
+        "c6ff": "#00C6FF"
+      },
+      "surface": {
+        "bg": "#0B0D12",
+        "surface-1": "#151922",
+        "border": "#242B38",
+        "ink": "#06061E"
+      },
+      "text": {
+        "default": "#E7EBF2",
+        "muted": "#8B93A4",
+        "inverse": "#0B0D12"
+      }
+    },
+    "gradient": {
+      "brand": "linear-gradient(90deg, #5746E3 0%, #00D4B8 50%, #00D2FF 100%)"
+    },
+    "radius": { "sm": "4px", "md": "10px", "lg": "18px", "pill": "999px" },
+    "typography": {
+      "sans": "'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif",
+      "mono": "'JetBrains Mono', 'Cascadia Mono', Consolas, monospace"
+    }
+  },
+  "iconPack": {
+    "name": "Ionity Partition Master Icon Pack",
+    "root": "icons",
+    "svg": [
+      "icons/svg/partition-master.svg",
+      "icons/svg/partition-master-1024.svg",
+      "icons/svg/partition-master-256.svg",
+      "icons/svg/partition-master-64.svg",
+      "icons/svg/partition-master-mono.svg"
+    ],
+    "png": {
+      "16": "icons/png/partition-master-16.png",
+      "24": "icons/png/partition-master-24.png",
+      "32": "icons/png/partition-master-32.png",
+      "48": "icons/png/partition-master-48.png",
+      "64": "icons/png/partition-master-64.png",
+      "128": "icons/png/partition-master-128.png",
+      "256": "icons/png/partition-master-256.png",
+      "512": "icons/png/partition-master-512.png",
+      "1024": "icons/png/partition-master-1024.png"
+    },
+    "ico": "icons/ico/partition-master.ico",
+    "web": "icons/web/favicon.ico",
+    "wordmark": "assets/partition-master-wordmark.svg",
+    "preview": "assets/icon-pack-preview.png"
+  },
+  "entry": {
+    "powershell": "PartitionMaster.ps1",
+    "launcher": "PartitionMaster.bat"
+  },
+  "keywords": [
+    "ionity", "partition-master", "disk", "partition", "windows", "aedi",
+    "policy-986-aed", "ionity-global"
+  ]
+}

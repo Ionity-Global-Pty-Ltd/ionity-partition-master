@@ -1,0 +1,50 @@
+name: Validate Icon Pack & Brand
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check manifest
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, sys
+          m = json.loads(pathlib.Path("manifest.json").read_text(encoding="utf-8"))
+          missing = []
+          for rel in m["iconPack"]["svg"] + list(m["iconPack"]["png"].values()):
+              if not pathlib.Path(rel).exists():
+                  missing.append(rel)
+          for key in ("ico", "web", "wordmark", "preview"):
+              if not pathlib.Path(m["iconPack"][key]).exists():
+                  missing.append(m["iconPack"][key])
+          if missing:
+              print("MISSING:", missing); sys.exit(1)
+          print("manifest OK -", len(m["iconPack"]["svg"]) + len(m["iconPack"]["png"]), "icon files present")
+          PY
+      - name: Check brand tokens
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, sys
+          m = json.loads(pathlib.Path("manifest.json").read_text(encoding="utf-8"))
+          c = m["tokens"]["color"]
+          ok = (c["brand"]["purple"] == "#5746E3" and c["brand"]["teal"] == "#00D4B8"
+                and c["brand"]["cyan"] == "#00D2FF" and c["surface"]["bg"] == "#0B0D12")
+          print("brand tokens", "OK" if ok else "MISMATCH")
+          sys.exit(0 if ok else 1)
+          PY
+      - name: Check SVG sources are vector
+        run: |
+          grep -q '<svg' icons/svg/partition-master.svg && grep -q '5746E3' icons/svg/partition-master.svg
+          echo "SVG sources OK"
+      - name: Validate PowerShell syntax
+        shell: pwsh
+        run: |
+          $tokens = $null; $errors = $null
+          [System.Management.Automation.Language.Parser]::ParseFile("$PWD/PartitionMaster.ps1", [ref]$tokens, [ref]$errors) | Out-Null
+          if ($errors.Count) { $errors | ForEach-Object { Write-Error $_.Message }; exit 1 }
+          "PowerShell syntax OK"

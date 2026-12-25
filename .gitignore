@@ -1,0 +1,6 @@
+# Generated previews / temp artefacts
+*.tmp
+*.log
+Thumbs.db
+.DS_Store
+__pycache__/
