@@ -1,0 +1,97 @@
+{
+  "brand": "Ionity Global (Pty) Ltd",
+  "product": "Format - Ionity Partition Master",
+  "mark": "node orb crown + four-plate partition stack + teal active slot",
+  "grid": 512,
+  "clearSpace": 0.25,
+  "gradient": [
+    "#5746E3",
+    "#00D4B8",
+    "#00D2FF"
+  ],
+  "sizes": {
+    "16": {
+      "png": "icons/uniform/icon-16.png",
+      "legacy": "icons/png/partition-master-16.png",
+      "usage": "tray / small list"
+    },
+    "24": {
+      "png": "icons/uniform/icon-24.png",
+      "legacy": "icons/png/partition-master-24.png",
+      "usage": "taskbar 100%"
+    },
+    "32": {
+      "png": "icons/uniform/icon-32.png",
+      "legacy": "icons/png/partition-master-32.png",
+      "usage": "desktop"
+    },
+    "48": {
+      "png": "icons/uniform/icon-48.png",
+      "legacy": "icons/png/partition-master-48.png",
+      "usage": "explorer large"
+    },
+    "64": {
+      "png": "icons/uniform/icon-64.png",
+      "legacy": "icons/png/partition-master-64.png",
+      "usage": "explorer xl"
+    },
+    "96": {
+      "png": "icons/uniform/icon-96.png",
+      "legacy": "icons/png/partition-master-96.png",
+      "usage": "canonical"
+    },
+    "128": {
+      "png": "icons/uniform/icon-128.png",
+      "legacy": "icons/png/partition-master-128.png",
+      "usage": "high-DPI tile"
+    },
+    "180": {
+      "png": "icons/uniform/icon-180.png",
+      "legacy": "icons/png/partition-master-180.png",
+      "usage": "canonical"
+    },
+    "192": {
+      "png": "icons/uniform/icon-192.png",
+      "legacy": "icons/png/partition-master-192.png",
+      "usage": "canonical"
+    },
+    "256": {
+      "png": "icons/uniform/icon-256.png",
+      "legacy": "icons/png/partition-master-256.png",
+      "usage": "app tile / .ico master"
+    },
+    "512": {
+      "png": "icons/uniform/icon-512.png",
+      "legacy": "icons/png/partition-master-512.png",
+      "usage": "store / hero"
+    },
+    "1024": {
+      "png": "icons/uniform/icon-1024.png",
+      "legacy": "icons/png/partition-master-1024.png",
+      "usage": "print / store master"
+    }
+  },
+  "ios": {
+    "files": "icons/ios/AppIcon-*.png + Contents.json",
+    "alpha": false,
+    "square": true
+  },
+  "android": {
+    "adaptive": "ic_launcher.xml",
+    "foreground": "ic_launcher_foreground.png",
+    "background": "ic_launcher_background.png",
+    "mipmaps": [
+      "mdpi",
+      "hdpi",
+      "xhdpi",
+      "xxhdpi",
+      "xxxhdpi"
+    ]
+  },
+  "web": {
+    "favicon": "icons/web/favicon.ico",
+    "manifest": "/manifest.webmanifest",
+    "themeColor": "#00C6FF",
+    "background": "#0B0D12"
+  }
+}

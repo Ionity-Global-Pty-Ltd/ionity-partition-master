@@ -1,0 +1,5 @@
+# FORMAT - terraform variables
+# Copy to terraform.tfvars (never commit) or set via environment.
+# cloudflare_api_token = "cfut_..."
+# account_id           = ""
+# cname_target         = "ionity-format.web.app"

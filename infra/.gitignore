@@ -1,0 +1,6 @@
+# Terraform state and secrets
+*.tfstate
+*.tfstate.*
+terraform.tfvars
+.terraform/
+.terraform.lock.hcl

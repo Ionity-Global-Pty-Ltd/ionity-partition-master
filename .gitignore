@@ -4,5 +4,8 @@
 Thumbs.db
 .DS_Store
 __pycache__/
-# Hosted site build output (deployed to Firebase Hosting as site ionity-format)
 site/public/
+site/.firebase/
+infra/.terraform/
+infra/*.tfstate*
+infra/terraform.tfvars

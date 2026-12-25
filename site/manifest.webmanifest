@@ -1,12 +1,16 @@
 {
   "name": "Format - Ionity Partition Master",
   "short_name": "Format",
-  "description": "Disk & partition manager for Windows by Ionity Global (Pty) Ltd",
+  "description": "Partition manager for Windows by Ionity Global (Pty) Ltd",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
-  "background_color": "#0B0D12",
-  "theme_color": "#00C6FF",
+  "orientation": "any",
+  "background_color": "#07080D",
+  "theme_color": "#00D2FF",
   "icons": [
+    {"src": "/assets/icon-48.png", "sizes": "48x48", "type": "image/png"},
+    {"src": "/assets/icon-96.png", "sizes": "96x96", "type": "image/png"},
     {"src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png"},
     {"src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
   ]

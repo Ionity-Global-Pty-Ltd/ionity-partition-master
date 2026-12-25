@@ -1,0 +1,42 @@
+name: Release Binary
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build Format.exe
+        shell: pwsh
+        run: |
+          $csc = "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
+          New-Item -ItemType Directory -Force dist | Out-Null
+          & $csc /nologo /target:exe /out:dist\Format.exe src\Format.cs
+          Copy-Item PartitionMaster.ps1 dist\PartitionMaster.ps1 -Force
+          Copy-Item format.sh dist\format.sh -Force
+          Copy-Item Format.bat dist\Format.bat -Force
+      - name: Checksums
+        shell: pwsh
+        run: |
+          Get-ChildItem dist -File | Where-Object { $_.Name -ne "SHA256SUMS.txt" } | ForEach-Object {
+            "{0}  {1}" -f (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower(), $_.Name
+          } | Set-Content dist\SHA256SUMS.txt -Encoding ascii
+      - name: Smoke test
+        shell: pwsh
+        run: |
+          dist\Format.exe --version
+          dist\Format.exe -Ask "what is exfat" -NoBanner
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/Format.exe
+            dist/PartitionMaster.ps1
+            dist/format.sh
+            dist/Format.bat
+            dist/SHA256SUMS.txt

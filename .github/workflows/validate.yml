@@ -1,4 +1,4 @@
-name: Validate Icon Pack & Brand
+name: Validate Icon Pack, Brand & Engines
 
 on:
   push:
@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Check manifest
+      - name: Check manifest and icon pack
         run: |
           python3 - <<'PY'
           import json, pathlib, sys
@@ -22,6 +22,9 @@ jobs:
           for key in ("ico", "web", "wordmark", "preview"):
               if not pathlib.Path(m["iconPack"][key]).exists():
                   missing.append(m["iconPack"][key])
+          for d in ("icons/uniform", "icons/ios", "icons/android"):
+              if not pathlib.Path(d).exists():
+                  missing.append(d)
           if missing:
               print("MISSING:", missing); sys.exit(1)
           print("manifest OK -", len(m["iconPack"]["svg"]) + len(m["iconPack"]["png"]), "icon files present")
@@ -41,6 +44,12 @@ jobs:
         run: |
           grep -q '<svg' icons/svg/partition-master.svg && grep -q '5746E3' icons/svg/partition-master.svg
           echo "SVG sources OK"
+      - name: Validate bash engine syntax
+        run: bash -n format.sh
+      - name: Smoke test bash engine (help + guide)
+        run: |
+          ./format.sh --help | head -5
+          ./format.sh --ask "which file system for a usb drive" | grep -q "exFAT"
       - name: Validate PowerShell syntax
         shell: pwsh
         run: |
@@ -48,3 +57,9 @@ jobs:
           [System.Management.Automation.Language.Parser]::ParseFile("$PWD/PartitionMaster.ps1", [ref]$tokens, [ref]$errors) | Out-Null
           if ($errors.Count) { $errors | ForEach-Object { Write-Error $_.Message }; exit 1 }
           "PowerShell syntax OK"
+      - name: Smoke test PowerShell engine (read-only + guide)
+        shell: pwsh
+        run: |
+          ./PartitionMaster.ps1 -Ask "what is exfat" | Select-String -Quiet "exFAT" | Out-Null
+          if (-not $?) { Write-Error "guide failed" }
+          "PowerShell guide OK"

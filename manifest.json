@@ -2,13 +2,16 @@
   "$schema": "https://design-tokens.org/schema.json",
   "name": "Ionity Partition Master",
   "product": "Partition Master",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "organisation": "Ionity Global (Pty) Ltd",
   "author": "Johan Wilhelm van Antwerp",
   "governance": "Policy 986 AED v7.3.1",
   "licence": "CC BY-NC-SA 4.0 | AED 900 / AED 990 HARDLOCKED (commercial)",
   "rights": "(c) 2018-2026 Antwerp Designs | Ionity Global (Pty) Ltd - All Rights Reserved - TM2",
-  "web": ["https://www.ionity.today", "https://www.ionity.co.za"],
+  "web": [
+    "https://www.ionity.today",
+    "https://www.ionity.co.za"
+  ],
   "brandSystem": "https://index.ionity.co.za",
   "tokens": {
     "version": "1.1.0",
@@ -36,7 +39,12 @@
     "gradient": {
       "brand": "linear-gradient(90deg, #5746E3 0%, #00D4B8 50%, #00D2FF 100%)"
     },
-    "radius": { "sm": "4px", "md": "10px", "lg": "18px", "pill": "999px" },
+    "radius": {
+      "sm": "4px",
+      "md": "10px",
+      "lg": "18px",
+      "pill": "999px"
+    },
     "typography": {
       "sans": "'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif",
       "mono": "'JetBrains Mono', 'Cascadia Mono', Consolas, monospace"
@@ -73,7 +81,21 @@
     "launcher": "PartitionMaster.bat"
   },
   "keywords": [
-    "ionity", "partition-master", "disk", "partition", "windows", "aedi",
-    "policy-986-aed", "ionity-global"
-  ]
+    "ionity",
+    "partition-master",
+    "disk",
+    "partition",
+    "windows",
+    "aedi",
+    "policy-986-aed",
+    "ionity-global"
+  ],
+  "engines": {
+    "bash": "format.sh",
+    "powershell": "PartitionMaster.ps1",
+    "exe": "dist/Format.exe"
+  },
+  "site": "https://format.ionity.co.za",
+  "guide": "Neumathway - local neuro-symbolic guide (rule graph + weighted term scoring)",
+  "terms": "As is, no warranty, use at own risk. No liability for data loss."
 }

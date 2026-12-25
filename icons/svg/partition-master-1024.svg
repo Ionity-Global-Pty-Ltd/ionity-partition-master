@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 512 512" role="img" aria-label="Ionity Partition Master">
   <title>Ionity Partition Master</title>
-  <desc>Ionity Global (Pty) Ltd - Partition Master. Policy 986 AED. (c) 2018-2026 Antwerp Designs | Ionity Global (Pty) Ltd - All Rights Reserved - TM2</desc>
+  <desc>Ionity Global (Pty) Ltd - Partition Master (Format). Policy 986 AED. (c) 2018-2026 Antwerp Designs | Ionity Global (Pty) Ltd - All Rights Reserved - TM2</desc>
   <defs>
     <linearGradient id="ionGrad" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#5746E3"/>
@@ -11,16 +11,11 @@
       <stop offset="0%" stop-color="#0B0D12"/>
       <stop offset="100%" stop-color="#06061E"/>
     </linearGradient>
-    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
-      <feGaussianBlur stdDeviation="6"/>
-    </filter>
   </defs>
   <rect x="8" y="8" width="496" height="496" rx="112" fill="url(#ionGrad)"/>
   <rect x="40" y="40" width="432" height="432" rx="92" fill="url(#ionField)" opacity="0.94"/>
-  <!-- orbit crown: Ionity node mark -->
   <circle cx="256" cy="86" r="14" fill="#00F4D6"/>
   <circle cx="256" cy="86" r="34" fill="none" stroke="#E7EBF2" stroke-opacity="0.55" stroke-width="6"/>
-  <!-- partition stack: machined slabs with side walls -->
   <g>
     <rect x="100" y="170" width="312" height="58" rx="29" fill="#0B0D12"/>
     <rect x="100" y="138" width="312" height="58" rx="29" fill="#FFFFFF"/>
@@ -31,7 +26,6 @@
     <rect x="100" y="434" width="312" height="58" rx="29" fill="#0B0D12"/>
     <rect x="100" y="402" width="312" height="58" rx="29" fill="#FFFFFF"/>
   </g>
-  <!-- active partition slot (teal) + fill rails -->
   <rect x="126" y="162" width="60" height="26" rx="13" fill="#FFFFFF" fill-opacity="0.55"/>
   <rect x="126" y="250" width="104" height="26" rx="13" fill="#00F4D6"/>
   <rect x="126" y="338" width="140" height="26" rx="13" fill="#FFFFFF" fill-opacity="0.42"/>

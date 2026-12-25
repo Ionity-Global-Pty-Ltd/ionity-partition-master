@@ -1,18 +1,19 @@
 <!--
 ========================================================================================
-AEDI - IONITY GLOBAL (PTY) LTD - PARTITION MASTER
+AEDI - IONITY GLOBAL (PTY) LTD - FORMAT / PARTITION MASTER
 Author: Johan Wilhelm van Antwerp | Ionity Global (Pty) Ltd | AEDI | Policy 986 AED
 (c) 2018-2026 Antwerp Designs | Ionity Global (Pty) Ltd - All Rights Reserved - TM2
-Web: https://www.ionity.today | Ref: https://www.ionity.co.za | Index: https://index.ionity.co.za
+Web: https://www.ionity.co.za | Live: https://format.ionity.co.za | Brand: https://index.ionity.co.za
 ========================================================================================
 -->
 
-# Ionity Partition Master
+# Format — Ionity Partition Master
 
-**Disk & partition manager for Microsoft Windows** — a product of **Ionity Global (Pty) Ltd**.
+**Disk & partition manager for Windows, Linux, macOS and WSL** — a product of **Ionity Global (Pty) Ltd**.
 
-> *Building Tomorrow, Today.*
-> Ionity Global (Pty) Ltd — AEDI (Antwerp Ecosystems Designs Ionity) — Antwerp Designs
+> *Building Tomorrow, Today. Proudly South African.*
+
+**Live site:** https://format.ionity.co.za
 
 ---
 
@@ -20,102 +21,112 @@ Web: https://www.ionity.today | Ref: https://www.ionity.co.za | Index: https://i
 
 | Capability | Description |
 |---|---|
-| **Disk inventory** | Enumerate every disk, partition, drive letter, file system, health, bus type and boot/system flags. |
-| **One-partition wipe** | Erase all partitions on a disk (including hidden/EFI/System/Recovery) and rebuild it as a single clean GPT partition. |
-| **Format** | NTFS (default), exFAT or FAT32 with a custom volume label. |
-| **Safe eject** | Remove a USB drive via the storage-removal ioctl, with a PnP-detach fallback. |
-| **Guard rails** | Refuses to touch the boot / system / read-only disk and requires typed `WIPE` confirmation. |
+| **Disk inventory** | Lists every disk, partition, drive letter, file system, health state, bus type and boot/system flag. |
+| **One-partition wipe** | Erases all partitions (including hidden EFI, System, Recovery blocks) and rebuilds the disk as one clean GPT partition. |
+| **Format** | NTFS (default), exFAT or FAT32 with a custom volume label **and a custom cluster size**. |
+| **Safe eject** | Removes a USB drive via the storage-removal ioctl, with a PnP-detach fallback. |
+| **Guard rails** | Refuses the boot / system / read-only disk; requires a typed `WIPE` or `FORMAT` confirmation. |
+| **Neumathway guide** | A local neuro-symbolic guide that answers questions about file systems, cluster sizes, wiping, GPT and safety — and recommends the right choice for the disk it is looking at. |
+| **Three engines** | `PartitionMaster.ps1` (Windows), `format.sh` (Linux / macOS / WSL), `Format.exe` (Windows console front-end) — one engine, one truth. |
 
-Partition Master is **independent** of any third-party commercial partitioning product and is **not affiliated** with European EV-charging network IONITY GmbH (`ionity.com`).
+## File systems & cluster sizes
 
-## Brand
+| File system | Default cluster | Range | Best for |
+|---|---|---|---|
+| **NTFS** | 4 KB | 512 B → 64 KB | Windows system and data disks; journaling, permissions, compression |
+| **exFAT** | 128 KB | 512 B → 1 MB | Large USB drives and cards shared with macOS / Linux |
+| **FAT32** | 32 KB | 512 B → 32 KB | Firmware, cameras, media players, BIOS updates (32 GB / 4 GB limits) |
 
-Governed by the Ionity Global design system — **`index.ionity.co.za`** (`ionity-tokens.json` v1.1.0).
+FAT32 caps a volume at 32 GB and a file at 4 GB. exFAT has no 4 GB file limit and no journal — eject safely. NTFS is the right pick when the disk stays on Windows.
 
-| Token | Hex | Role |
-|---|---|---|
-| `--ionity-brand-purple` | `#5746E3` | Primary |
-| `--ionity-brand-teal` | `#00D4B8` | Secondary |
-| `--ionity-brand-cyan` | `#00D2FF` | Web accent |
-| `--ionity-brand-c6ff` | `#00C6FF` | PWA theme colour |
-| `--ionity-surface-bg` | `#0B0D12` | Canvas |
-| `--ionity-surface-surface-1` | `#151922` | Cards / panels |
-| `--ionity-surface-border` | `#242B38` | Hairlines |
-| `--ionity-surface-ink` | `#06061E` | AEDI mark field |
-| `--ionity-text-default` | `#E7EBF2` | Body text |
-| `--ionity-text-muted` | `#8B93A4` | Secondary text |
+## Neumathway — the local guide
 
-**Brand gradient** `linear-gradient(90deg, #5746E3 0%, #00D4B8 50%, #00D2FF 100%)`.
+Ask from the CLI:
 
-### The mark
+```powershell
+.\PartitionMaster.ps1 -Ask "which file system for a usb drive"
+.\PartitionMaster.ps1 -Ask "what is a cluster size"
+.\PartitionMaster.ps1 -Ask "is it safe to wipe disk 8"
+```
 
-The Partition Master icon is an **Ionity node orb** (the brand orbit ring + a focal node) sitting above a **four-plate partition stack**, with the active partition highlighted in brand teal. It ships as a full icon pack (SVG → PNG → ICO → WebP).
-
-![Icon pack preview](assets/icon-pack-preview.png)
+The guide is a small **neuro-symbolic** engine: an explicit rule graph over the facts read from the disk stack, with weighted term scoring over a local corpus. It runs entirely on the machine — no network, no model download, no data leaves the device. It also runs inside the menu and before a wipe, where it suggests a file system from the disk's bus and size.
 
 ## Icon pack
 
+The complete Ionity icon set ships in the repo:
+
 | Path | Contents |
 |---|---|
-| `icons/svg/` | Vector sources: `partition-master.svg` (512), `-1024`, `-256`, `-64`, `-mono` |
-| `icons/png/` | Raster exports: 16, 24, 32, 48, 64, 128, 256, 512, 1024 px |
-| `icons/ico/` | Windows icons: per-size `.ico` files + multi-resolution `partition-master.ico` (16→256) |
-| `icons/web/` | PWA / web icons: `.webp` (64→512) + `favicon.ico` |
-| `assets/partition-master-wordmark.svg` | Horizontal lockup: node mark + IONITY / PARTITION MASTER |
-| `assets/icon-pack-preview.png` | Size-sheet preview (1280×720) |
+| `icons/svg/` | Vector masters: 512, 1024, 256, 64, monochrome |
+| `icons/uniform/` | Canonical square set: 16 → 1024 px (site, PWA, store) |
+| `icons/png/` | Full PNG set |
+| `icons/ico/` | Windows `.ico` (16→256 multi-res + per-size) |
+| `icons/web/` | WebP + favicon |
+| `icons/ios/` | iOS home-screen set (`AppIcon-*.png` + `Contents.json`) |
+| `icons/android/` | Adaptive layers + mipmaps (mdpi → xxxhdpi) |
+| `icons/spec.json` | Size → file → usage map |
 
-Regenerate the whole pack at any time:
-
-```console
-python scripts/generate_icons.py
-```
-
-> Requires Python 3 with Pillow (`pip install pillow`). The SVGs are hand-authored and do not depend on the script.
+Regenerate: `python scripts/generate_icons.py` (Python 3 + Pillow). Also published in `ionity-assets` under `brand/product-marks/format/`.
 
 ## Install & run
 
 ```powershell
-# Show every disk and partition (read-only)
+# Windows (PowerShell)
 .\PartitionMaster.ps1 -List
-
-# Interactive menu
-.\PartitionMaster.ps1
-
-# Wipe a disk to ONE clean partition (types WIPE to confirm)
-.\PartitionMaster.ps1 -Wipe 8 -Label "2ND 512" -FileSystem NTFS
-
-# Safely eject a USB disk
+.\PartitionMaster.ps1 -Wipe 8 -Label "2ND 512" -FileSystem exFAT -UnitSize 128KB
+.\PartitionMaster.ps1 -Format G -Label "DATA" -FileSystem FAT32 -UnitSize 32KB
 .\PartitionMaster.ps1 -Eject -DiskNumber 8
+.\PartitionMaster.ps1 -Ask "what is exfat"
 ```
 
-Windows PowerShell 5.1+ or PowerShell 7+. Destructive operations self-elevate via UAC when needed.
+```powershell
+# Windows console front-end (dist\Format.exe beside PartitionMaster.ps1)
+dist\Format.exe -List
+dist\Format.exe -Wipe 8 -Label "2ND 512" -FileSystem NTFS
+dist\Format.exe --terms
+```
+
+```bash
+# Linux / macOS / WSL
+./format.sh --list
+./format.sh --wipe /dev/sdb exfat "2ND 512"
+./format.sh --format /dev/sdb1 ext4 "DATA"
+./format.sh --ask "which file system for a usb drive"
+```
+
+Windows PowerShell 5.1+ or PowerShell 7+. Destructive operations self-elevate through UAC.
+
+## Terms (short)
+
+- **As is.** No warranty of any kind, express or implied. Use at your own risk.
+- **Data loss.** Wiping and formatting erase all data on the selected disk — permanently, without recovery. Back up to a different disk first.
+- **Your responsibility.** You choose the disk, the file system, the cluster size and the label.
+- **No liability.** Ionity Global (Pty) Ltd, Antwerp Designs and the author are not liable for direct or indirect damage, data loss, lost profit or lost time, to the extent permitted by law.
+
+Full terms: the website's **Terms and conditions** section, and `LICENSE`.
 
 ## Repository layout
 
 ```text
 partition-master/
-├─ PartitionMaster.ps1          # The application (interactive + CLI)
-├─ PartitionMaster.bat          # Double-click launcher (Windows)
-├─ manifest.json                # Ionity brand-manifest
-├─ LICENSE                      # Policy 986 AED / AED 900 / CC BY-NC-SA 4.0
-├─ SECURITY.md                  # Security & responsible-use policy
-├─ README.md
-├─ assets/
-│  ├─ partition-master-wordmark.svg
-│  └─ icon-pack-preview.png
-├─ icons/                       # SVG / PNG / ICO / WebP icon pack
-├─ docs/
-│  ├─ BRAND.md
-│  └─ ICON-PACK.md
-├─ scripts/
-│  └─ generate_icons.py
-└─ .github/workflows/
-   └─ validate.yml              # Icon-pack + brand validation
+├─ PartitionMaster.ps1          # Windows engine + Neumathway
+├─ format.sh                    # Linux / macOS / WSL engine
+├─ Format.bat                   # double-click launcher
+├─ dist/                        # Format.exe + engine + bash copy
+├─ src/Format.cs                # .exe console front-end (compiled with csc)
+├─ site/                        # format.ionity.co.za (Firebase Hosting)
+├─ assets/                      # wordmark, preview, hero card
+├─ icons/                       # SVG / PNG / ICO / WebP / iOS / Android
+├─ docs/                        # BRAND.md, ICON-PACK.md
+├─ scripts/                     # generators + helpers
+├─ manifest.json
+├─ LICENSE · SECURITY.md · README.md
+└─ .github/workflows/validate.yml
 ```
 
 ## Licence
 
-Governed by **Policy 986 AED** — see [`LICENSE`](LICENSE). Code and icons are released for open use under **CC BY-NC-SA 4.0** where stated, with attribution required. All Ionity marks, wordmarks and product identity remain property of Ionity Global (Pty) Ltd — TM2.
+Governed by **Policy 986 AED** — see [`LICENSE`](LICENSE). Code and icons are released under **CC BY-NC-SA 4.0** where stated, with attribution required. All Ionity marks, wordmarks and product identity remain property of Ionity Global (Pty) Ltd — TM2.
 
 ---
 
