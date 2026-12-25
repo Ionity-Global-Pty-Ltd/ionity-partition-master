@@ -63,3 +63,7 @@ jobs:
           ./PartitionMaster.ps1 -Ask "what is exfat" | Select-String -Quiet "exFAT" | Out-Null
           if (-not $?) { Write-Error "guide failed" }
           "PowerShell guide OK"
+      - name: Smoke test Neumathway agent
+        run: |
+          python3 scripts/ai_in_the_loop.py --ask "what is exfat" | grep -q "exFAT"
+          python3 scripts/ai_in_the_loop.py --list --json > /dev/null

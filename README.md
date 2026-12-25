@@ -131,3 +131,19 @@ Governed by **Policy 986 AED** — see [`LICENSE`](LICENSE). Code and icons are 
 ---
 
 *(c) 2018-2026 Antwerp Designs | Ionity Global (Pty) Ltd - All Rights Reserved - TM2 · Policy 986 AED · Building Tomorrow, Today.*
+
+## AI in the loop — Neumathway
+
+\scripts/ai_in_the_loop.py\ is the agent layer. It reads the disk list, asks the
+same rule graph the engines use, and can expose it as an MCP tool
+(\python scripts/ai_in_the_loop.py --mcp --port 8000\, then POST JSON-RPC to
+\/mcp\). It never wipes or formats — it only advises.
+
+\\\ash
+python scripts/ai_in_the_loop.py --ask "what is a cluster size"
+python scripts/ai_in_the_loop.py --disk 3
+python scripts/ai_in_the_loop.py --list --json
+\\\
+
+\mcp.json\ describes the tool for the Ionity MCP hub. The hub at mcp.ionity.co.za is
+a Cloudflare Worker with its own deploy pipeline; this repo only declares the endpoint.

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+  "name": "za.co.ionity/format-partition-master",
+  "description": "Format - Ionity Partition Master guide: Neumathway rules for choosing a file system (NTFS, exFAT, FAT32), cluster size, wiping to one clean GPT partition, safety and safe USB eject.",
+  "version": "2.0.0",
+  "websiteUrl": "https://format.ionity.co.za/",
+  "repository": {"url": "https://github.com/Ionity-Global-Pty-Ltd/ionity-partition-master", "source": "github"},
+  "vendor": {"name": "Ionity Global (Pty) Ltd", "url": "https://www.ionity.co.za/", "email": "ai@ionity.today", "country": "ZA"},
+  "transport": "streamable-http",
+  "endpoint": "http://127.0.0.1:8000/mcp",
+  "tools": [
+    {
+      "name": "format_guide",
+      "description": "Ask Neumathway: recommends a file system and cluster size for a disk, or answers questions about NTFS, exFAT, FAT32, wiping, GPT and safe eject.",
+      "inputSchema": {"type": "object", "properties": {"question": {"type": "string"}}, "required": ["question"]}
+    }
+  ],
+  "run": "python scripts/ai_in_the_loop.py --mcp --port 8000"
+}
