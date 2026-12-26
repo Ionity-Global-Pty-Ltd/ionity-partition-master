@@ -9,3 +9,5 @@ site/.firebase/
 infra/.terraform/
 infra/*.tfstate*
 infra/terraform.tfvars
+__pycache__/
+*.pyc
