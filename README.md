@@ -147,3 +147,28 @@ python scripts/ai_in_the_loop.py --list --json
 
 \mcp.json\ describes the tool for the Ionity MCP hub. The hub at mcp.ionity.co.za is
 a Cloudflare Worker with its own deploy pipeline; this repo only declares the endpoint.
+
+
+## Neumathway is cross-platform
+
+One brain, every engine:
+
+```
+neumathway/rules.json   the rule graph (file systems, cluster sizes, wipe, GPT, errors: locked/dirty, linux, macos)
+neumathway/core.py      the neuro-symbolic core (rule scoring + confidence + JSON output)
+```
+
+| Engine | How it calls the guide |
+|---|---|
+| PowerShell (PartitionMaster.ps1) | `python neumathway/core.py --ask "..."`; falls back to rules.json |
+| bash (format.sh) | `python3 neumathway/core.py --ask "..."` |
+| Format.exe | forwards to the PowerShell engine |
+| MCP (scripts/ai_in_the_loop.py) | imports `neumathway.core` |
+| Any agent | `python neumathway/core.py --ask "..." --json` |
+
+Windows, Linux, macOS and WSL all read the same `rules.json`. No network, no model files.
+
+```bash
+python neumathway/core.py --ask "access denied when formatting" --json
+python3 -m pytest tests/test_neumathway.py -q
+```

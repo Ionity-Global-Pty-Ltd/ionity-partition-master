@@ -1,0 +1,110 @@
+{
+  "name": "Neumathway",
+  "version": "2.1.0",
+  "description": "Local neuro-symbolic guide for Format - Ionity Partition Master. One rule graph, shared by every engine on every platform.",
+  "governance": "Policy 986 AED | (c) 2018-2026 Antwerp Designs | Ionity Global (Pty) Ltd - TM2",
+  "rules": [
+    {
+      "id": "fat32",
+      "keys": ["fat32", "compatible", "firmware", "camera", "cameras", "media", "bios"],
+      "answer": "FAT32 is the most compatible file system. It works on firmware, cameras, media players and BIOS updates. It cannot hold a single file larger than 4 GB and a volume cannot exceed 32 GB.",
+      "fileSystem": "FAT32",
+      "unitSize": "32KB"
+    },
+    {
+      "id": "exfat",
+      "keys": ["exfat", "usb", "macos", "linux", "large", "card", "shared", "share"],
+      "answer": "exFAT is made for large USB drives and cards shared between Windows, macOS and Linux. No 4 GB file limit. No journaling, so always eject safely.",
+      "fileSystem": "exFAT",
+      "unitSize": "128KB"
+    },
+    {
+      "id": "ntfs",
+      "keys": ["ntfs", "windows", "journal", "permission", "permissions", "compress", "compression", "system", "internal"],
+      "answer": "NTFS is the Windows file system: journaling, permissions, compression, encryption and large volumes. Pick it for Windows system and data disks.",
+      "fileSystem": "NTFS",
+      "unitSize": "4KB"
+    },
+    {
+      "id": "choose",
+      "keys": ["which", "pick", "choose", "best", "recommend", "file", "system"],
+      "answer": "For a Windows or Linux system disk use NTFS or ext4. For a USB drive shared with macOS or Linux use exFAT. For firmware, cameras or BIOS updates use FAT32. For a Windows-only disk use NTFS.",
+      "fileSystem": "NTFS",
+      "unitSize": "4KB"
+    },
+    {
+      "id": "wipe",
+      "keys": ["wipe", "delete", "partition", "recovery", "efi", "erase", "clean"],
+      "answer": "Wipe deletes every partition on the chosen disk, including hidden EFI, System and Recovery blocks, then creates one clean GPT partition. Everything on the disk is lost.",
+      "fileSystem": "NTFS",
+      "unitSize": "4KB"
+    },
+    {
+      "id": "safe",
+      "keys": ["safe", "backup", "undo", "risk", "danger", "protect", "liability", "wipe", "erase", "delete", "data loss"],
+      "answer": "Wipe is destructive and impossible to undo. The tool refuses the boot, system and read-only disk. A backup on another disk is the only protection.",
+      "fileSystem": "NTFS",
+      "unitSize": "4KB"
+    },
+    {
+      "id": "cluster",
+      "keys": ["cluster", "unit", "block", "allocation", "slack"],
+      "answer": "Cluster size is the smallest block the file system writes. 4 KB suits NTFS. exFAT can use 128 KB or larger for big media files. Too small wastes space, too large wastes slack on small files.",
+      "fileSystem": "exFAT",
+      "unitSize": "128KB"
+    },
+    {
+      "id": "boot",
+      "keys": ["boot", "refuse", "blocked", "refused", "start"],
+      "answer": "Clearing the system disk would leave the machine unable to start. Format refuses the boot, system and read-only disk before any command runs.",
+      "fileSystem": "NTFS",
+      "unitSize": "4KB"
+    },
+    {
+      "id": "eject",
+      "keys": ["eject", "remove", "unplug", "detach", "power"],
+      "answer": "Use Eject and pass the disk number or the drive letter. The tool asks the operating system to remove the device safely and falls back to detaching the disk.",
+      "fileSystem": "exFAT",
+      "unitSize": "128KB"
+    },
+    {
+      "id": "gpt",
+      "keys": ["gpt", "mbr", "table", "style", "modern", "partition table", "table type"],
+      "answer": "GPT is the modern partition table. It supports large disks and many partitions. Format rebuilds the disk as GPT on wipe.",
+      "fileSystem": "NTFS",
+      "unitSize": "4KB"
+    },
+    {
+      "id": "linux",
+      "keys": ["ext4", "ext3", "swap", "fstab", "systemd", "ubuntu", "debian", "fedora"],
+      "answer": "On Linux use ext4 for a system or data disk: journaling, permissions, large volumes. 4 KB blocks suit most disks. exFAT for USB drives shared with other systems.",
+      "fileSystem": "ext4",
+      "unitSize": "4KB"
+    },
+    {
+      "id": "macos",
+      "keys": ["apfs", "hfs", "mac", "macos", "time machine"],
+      "answer": "On macOS use APFS or HFS+ for system disks. Format's bash engine offers ext4, exFAT, FAT32 and NTFS; for APFS use Disk Utility. exFAT suits shared USB drives.",
+      "fileSystem": "exFAT",
+      "unitSize": "128KB"
+    },
+    {
+      "id": "error-locked",
+      "keys": ["locked", "in use", "busy", "access denied", "being used", "open handle", "cannot format", "failed"],
+      "answer": "The volume is still in use. Close files, Explorer windows and programs using the drive, then try again. On Linux run umount and check for open handles with fuser -m. If NTFS refuses, the volume may be dirty: see the next answer.",
+      "fileSystem": null,
+      "unitSize": null
+    },
+    {
+      "id": "error-dirty",
+      "keys": ["dirty", "chkdsk", "journal", "volume is not formatted", "raw", "unmounted"],
+      "answer": "An NTFS volume can be marked dirty after an unsafe unplug. Run chkdsk X: /f on Windows (or ntfsfix on Linux) before formatting, or wipe the disk to rebuild it. Formatting removes the dirty flag but also all data on that volume.",
+      "fileSystem": null,
+      "unitSize": null
+    }
+  ],
+  "intents": [
+    {"id": "help", "pattern": "^(help|what can you do|commands)$", "answer": "Ask about file systems, cluster sizes, wiping, GPT, safety or eject. Try: 'which file system for a usb drive' or 'what is a cluster size'."},
+    {"id": "greet", "pattern": "^(hi|hello|hey|good (morning|evening))\\b", "answer": "Hello. Ask me which file system fits a disk, what a cluster size does, or what a wipe will do."}
+  ]
+}

@@ -112,75 +112,71 @@ function Confirm-Terms {
     return $true
 }
 
-# --- Neumathway: local neuro-symbolic guide -----------------------------------------------
-# Symbolic: a small, explicit rule graph over the facts read from the disk stack.
-# Neural-style scoring: weighted term overlap over a small local corpus. No network,
-# no model files, no data leaves the machine.
-$script:NmCorpus = @(
-    @{ Q = "what is fat32"; A = "FAT32 is the most compatible file system. It works on firmware, cameras, media players and BIOS updates. It cannot hold a single file larger than 4 GB and a volume cannot exceed 32 GB."; K = @("fat32", "compatible", "firmware", "camera", "media", "bios", "32gb") }
-    @{ Q = "what is exfat"; A = "exFAT is made for large USB drives and cards shared between Windows, macOS and Linux. No 4 GB file limit. No journaling, so always eject safely."; K = @("exfat", "usb", "macos", "linux", "large", "card", "share") }
-    @{ Q = "what is ntfs"; A = "NTFS is the Windows file system: journaling, permissions, compression, encryption and large volumes. Pick it for Windows system and data disks."; K = @("ntfs", "windows", "journal", "permission", "compress", "system") }
-    @{ Q = "which file system should i pick"; A = "For a Windows system or data disk use NTFS. For a USB drive shared with macOS or Linux use exFAT. For firmware, cameras or BIOS updates use FAT32."; K = @("which", "pick", "choose", "file", "system", "best", "recommend") }
-    @{ Q = "what does wipe do"; A = "Wipe deletes every partition on the chosen disk, including hidden EFI, System and Recovery blocks, then creates one clean GPT partition. Everything on the disk is lost."; K = @("wipe", "delete", "partition", "recovery", "efi", "gpt", "erase", "clean") }
-    @{ Q = "is it safe"; A = "Wipe is destructive and impossible to undo. The tool refuses the boot, system and read-only disk. A backup on another disk is the only protection."; K = @("safe", "backup", "undo", "risk", "danger", "protect", "boot") }
-    @{ Q = "what is a cluster size"; A = "Cluster size is the smallest block the file system writes. 4 KB suits NTFS. exFAT can use 128 KB or larger for big media files. Too small wastes space, too large wastes slack on small files."; K = @("cluster", "unit", "block", "size", "allocation", "slack") }
-    @{ Q = "why refuse the boot disk"; A = "Clearing the Windows system disk would leave the machine unable to start. Format refuses the boot, system and read-only disk before any command runs."; K = @("boot", "system", "windows", "refuse", "blocked", "c", "start") }
-    @{ Q = "how do i eject a usb drive"; A = "Use Eject and pass the disk number or the drive letter. The tool asks Windows to remove the device safely and falls back to detaching the disk."; K = @("eject", "usb", "remove", "unplug", "safe", "disk") }
-    @{ Q = "what is gpt"; A = "GPT is the modern partition table. It supports large disks and many partitions. Format rebuilds the disk as GPT on wipe."; K = @("gpt", "mbr", "partition", "table", "style", "modern") }
-)
+# --- Neumathway: cross-platform neuro-symbolic guide -------------------------------------
+# One rule graph (neumathway/rules.json) and one core (neumathway/core.py) shared by
+# PowerShell, bash, the exe and the MCP server. The engine calls the core when Python
+# is present; otherwise the same rules are read directly from rules.json.
+$script:NmRoot = Join-Path (Split-Path -Parent $MyInvocation.MyCommand.Path) "neumathway"
 
-function Get-NmScore([string]$Text, [string[]]$Keys) {
-    $t = $Text.ToLower()
-    $s = 0
-    foreach ($k in $Keys) { if ($t.Contains($k)) { $s += if ($k.Length -gt 4) { 3 } else { 1 } } }
-    return $s
+function Get-NmPython {
+    foreach ($c in @("python", "python3", "py")) {
+        $p = Get-Command $c -ErrorAction SilentlyContinue
+        if ($p) { return $p.Source }
+    }
+    return $null
+}
+
+function Get-NmRules {
+    $f = Join-Path $script:NmRoot "rules.json"
+    if (Test-Path $f) { return Get-Content $f -Raw | ConvertFrom-Json }
+    return $null
 }
 
 function Invoke-Neumathway {
     param([string]$Question)
     if (-not $Question) { return }
     if (-not $Question.Trim()) { return }
-    $q = $Question.Trim().ToLower()
-
-    # symbolic quick intents
-    if ($q -match '^(help|what can you do|commands)$') {
-        Write-Line ""
-        Write-Line "  NEUMATHWAY  -  local guide" Cyan
-        Write-Line "  Ask about file systems, cluster sizes, wiping, ejecting or safety."
-        Write-Line "  Try:  'which file system for a usb drive'"
-        Write-Line "  Try:  'is it safe to wipe disk 8'"
-        return
+    $py = Get-NmPython
+    if ($py) {
+        $core = Join-Path $script:NmRoot "core.py"
+        if (Test-Path $core) {
+            try {
+                $out = & $py $core --ask $Question 2>$null
+                if ($out) { $out | ForEach-Object { Write-Line $_ White }; return }
+            } catch { }
+        }
     }
-    if ($q -match '^\s*(hi|hello|hey)\b') {
-        Write-Line ""
-        Write-Line "  NEUMATHWAY  -  local guide" Cyan
-        Write-Line "  Hello. Ask me which file system fits a disk, or what a wipe will do."
-        return
-    }
-
-    $best = $null; $bestScore = 0
-    foreach ($c in $script:NmCorpus) {
-        $s = Get-NmScore $q $c.K
-        if ($s -gt $bestScore) { $bestScore = $s; $best = $c }
-    }
-    if ($best -and $bestScore -ge 2) {
-        Write-Line ""
-        Write-Line "  NEUMATHWAY  -  local guide" Cyan
-        Write-Line ("  " + $best.A) White
-        Write-Line ("  matched: " + (($best.K | Where-Object { $q.Contains($_) }) -join ", ")) DarkGray
-        return
-    }
+    # fallback: score directly against rules.json
     Write-Line ""
     Write-Line "  NEUMATHWAY  -  local guide" Cyan
+    $rules = Get-NmRules
+    $q = $Question.Trim().ToLower()
+    if ($rules) {
+        $best = $null; $bestScore = 0; $bestKeys = @()
+        $strong = @("gpt","mbr","exfat","ntfs","fat32","ext4","apfs","hfs")
+        foreach ($r in $rules.rules) {
+            $s = 0
+            foreach ($k in $r.keys) { if ($q.Contains($k)) { $s += $(if ($k.Length -gt 4) { 3 } else { 1 }) } }
+            if ($s -gt $bestScore) { $bestScore = $s; $best = $r }
+        }
+        $hitStrong = $false
+        if ($best) { foreach ($k in $best.keys) { if ($strong -contains $k -and $q.Contains($k)) { $hitStrong = $true } } }
+        if ($best -and ($bestScore -ge 2 -or $hitStrong)) {
+            Write-Line $best.answer White
+            if ($best.fileSystem) { Write-Line ("  suggest: {0}  {1}" -f $best.fileSystem, $best.unitSize) DarkGray }
+            return
+        }
+    }
     Write-Line "  I do not have a rule for that yet. Ask about file systems, cluster" White
-    Write-Line "  size, wiping, GPT or ejecting a USB drive." White
+    Write-Line "  size, wiping, GPT, errors or ejecting a USB drive." White
 }
 
 function Show-NmHint([string]$topic) {
-    $hit = $script:NmCorpus | Where-Object { $_.K -contains $topic } | Select-Object -First 1
-    if ($hit) { Write-Line "  NEUMATHWAY  $($hit.A)" DarkCyan }
+    $rules = Get-NmRules
+    if (-not $rules) { return }
+    $hit = $rules.rules | Where-Object { $_.id -eq $topic -or $_.keys -contains $topic } | Select-Object -First 1
+    if ($hit) { Write-Line "  NEUMATHWAY  $($hit.answer)" DarkCyan }
 }
-
 # --- guidance: read the disk and suggest --------------------------------------------------
 function Get-Guidance([int]$dn) {
     $s = Get-DiskSummary $dn

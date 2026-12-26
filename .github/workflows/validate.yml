@@ -67,3 +67,9 @@ jobs:
         run: |
           python3 scripts/ai_in_the_loop.py --ask "what is exfat" | grep -q "exFAT"
           python3 scripts/ai_in_the_loop.py --list --json > /dev/null
+      - name: Test Neumathway core (shared rules)
+        run: |
+          python3 -m pip install -q pytest
+          python3 -m pytest tests/test_neumathway.py -q
+          python3 neumathway/core.py --ask "what is gpt" --json | grep -q '"rule": "gpt"'
+          python3 neumathway/core.py --ask "access denied when formatting" --json | grep -q '"rule": "error-locked"'

@@ -4,7 +4,7 @@
 
 ## Neumathway (shipped)
 
-Neumathway is the local neuro-symbolic guide in `PartitionMaster.ps1` and `format.sh`.
+Neumathway is the local neuro-symbolic guide. The rules live once in `neumathway/rules.json` and the scoring core in `neumathway/core.py`; `PartitionMaster.ps1`, `format.sh`, `Format.exe` and `scripts/ai_in_the_loop.py` (MCP) all call that one core, so Windows, Linux, macOS and WSL answer identically.
 
 - **Symbolic layer** — an explicit rule graph over the facts read from the disk stack
   (bus, size, partition style, boot/system flags). Deterministic: the same disk always
@@ -51,3 +51,11 @@ offline and small. They belong to a separate cloud service, not this desktop too
 - The site ships strict headers (CSP is delivered by Firebase Hosting headers:
   `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, HSTS).
 - Website source is public on GitHub (`Ionity-Global`, `Ionity-Global-Pty-Ltd`).
+
+
+### Cross-platform layer (v2.1)
+
+- `neumathway/rules.json` — 14 rules (file systems, cluster sizes, wipe, GPT, safe, boot, eject, linux, macos, error-locked, error-dirty) + intents.
+- `neumathway/core.py` — scoring, confidence, JSON output, `suggest_for(disk)` from real disk facts.
+- Engines degrade gracefully: PowerShell reads `rules.json` directly if Python is absent; bash prints a hint.
+- Tests: `tests/test_neumathway.py` (pytest, 7 assertions) run in CI.

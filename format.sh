@@ -92,30 +92,29 @@ show_fs() {
 }
 
 nm_ask() {
-  local q; q=$(printf '%s' "$1" | tr '[:upper:]' '[:lower:]')
-  local best=""; local best_score=0
-  while IFS='|' read -r keys answer; do
-    [ -z "$keys" ] && continue
-    local s=0 k
-    for k in $keys; do
-      case "$q" in *"$k"*) s=$((s+1));; esac
-    done
-    if [ "$s" -gt "$best_score" ]; then best_score=$s; best="$answer"; fi
-  done <<'EOF'
-fat32 compatible firmware camera media bios|FAT32 is the most compatible file system. It works on firmware, cameras, media players and BIOS updates. It cannot hold a single file larger than 4 GB and a volume cannot exceed 32 GB.
-exfat usb macos linux large card share|exFAT is made for large USB drives and cards shared between Windows, macOS and Linux. No 4 GB file limit. No journaling, so always eject safely.
-ntfs windows journal permission system|NTFS is the Windows file system: journaling, permissions, compression and large volumes. Pick it for Windows system and data disks.
-which pick choose file system best recommend|For a Linux system disk use ext4. For a USB drive shared with Windows or macOS use exFAT. For firmware, cameras or BIOS updates use FAT32. For a Windows-only disk use NTFS.
-wipe delete partition gpt erase clean|Wipe removes every partition on the selected disk, then creates one clean partition. Everything on the disk is lost.
-safe backup undo risk danger protect|Wiping is destructive and impossible to undo. Back up to another disk first. The tool refuses to touch a mounted or boot disk.
-cluster unit block size slack|Cluster size is the smallest block the file system writes. 4 KB suits ext4 and NTFS. exFAT can use 128 KB for big media files.
-eject usb remove unplug safe|Use Eject and pass the device name. The tool flushes writes and asks the kernel to remove the device safely.
-EOF
+  local q="${1:-}"
+  local root
+  root="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+  local core="$root/neumathway/core.py"
+  local py=""
+  for cand in python3 python py; do
+    if command -v "$cand" >/dev/null 2>&1; then
+      if "$cand" -c "import sys" >/dev/null 2>&1; then py="$cand"; break; fi
+    fi
+  done
+  if [ -n "$py" ] && [ -f "$core" ]; then
+    # avoid the Windows Store alias stub on Git Bash / WSL
+    "$py" "$core" --ask "$q" 2>/dev/null || true
+    return 0
+  fi
+  # fallback: read rules.json with whatever is available
   printf '\n%bNEUMATHWAY%b  -  local guide\n' "$C_CYAN" "$C_RESET"
-  if [ "$best_score" -ge 1 ]; then printf '  %s\n' "$best"
-  else echo "  I do not have a rule for that yet. Ask about file systems, cluster size, wiping or ejecting."; fi
+  if [ -f "$root/neumathway/rules.json" ]; then
+    printf '  rules.json found; install python3 for the full guide.\n'
+  else
+    printf '  Neumathway rules not found.\n'
+  fi
 }
-
 wipe_disk() {
   local dev="$1" fs="${2:-exfat}" label="${3:-IONITY DATA}"
   confirm_terms || return 0

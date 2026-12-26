@@ -2,7 +2,7 @@
   "$schema": "https://design-tokens.org/schema.json",
   "name": "Ionity Partition Master",
   "product": "Partition Master",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "organisation": "Ionity Global (Pty) Ltd",
   "author": "Johan Wilhelm van Antwerp",
   "governance": "Policy 986 AED v7.3.1",
@@ -96,6 +96,6 @@
     "exe": "dist/Format.exe"
   },
   "site": "https://format.ionity.co.za",
-  "guide": "Neumathway - local neuro-symbolic guide (rule graph + weighted term scoring)",
-  "terms": "As is, no warranty, use at own risk. No liability for data loss."
+  "terms": "As is, no warranty, use at own risk. No liability for data loss.",
+  "guide": "Neumathway - shared cross-platform core (neumathway/core.py + rules.json), called by PowerShell, bash, exe and MCP"
 }
